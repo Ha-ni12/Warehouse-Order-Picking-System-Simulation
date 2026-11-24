@@ -1,0 +1,86 @@
+{
+  "schema": "warehouse-order-picking-trace-index",
+  "schema_version": "1.0.0",
+  "time_unit": "minutes",
+  "default_scenario": "p4_ia2",
+  "traces": [
+    {
+      "scenario_id": "p3_ia2",
+      "label": "3 pickers, 1 order every 2 min (30/h)",
+      "file": "p3_ia2.json",
+      "pickers": 3,
+      "packers": 2,
+      "qc_inspectors": 1,
+      "mean_interarrival_min": 2.0,
+      "seed": 331001,
+      "replication": 1,
+      "orders_accepted": 248,
+      "events": 2483
+    },
+    {
+      "scenario_id": "p4_ia2",
+      "label": "4 pickers, 1 order every 2 min (30/h)",
+      "file": "p4_ia2.json",
+      "pickers": 4,
+      "packers": 2,
+      "qc_inspectors": 1,
+      "mean_interarrival_min": 2.0,
+      "seed": 331001,
+      "replication": 1,
+      "orders_accepted": 248,
+      "events": 2483
+    },
+    {
+      "scenario_id": "p5_ia2",
+      "label": "5 pickers, 1 order every 2 min (30/h)",
+      "file": "p5_ia2.json",
+      "pickers": 5,
+      "packers": 2,
+      "qc_inspectors": 1,
+      "mean_interarrival_min": 2.0,
+      "seed": 331001,
+      "replication": 1,
+      "orders_accepted": 248,
+      "events": 2483
+    },
+    {
+      "scenario_id": "p3_ia1.5",
+      "label": "3 pickers, 1 order every 1.5 min (40/h)",
+      "file": "p3_ia1.5.json",
+      "pickers": 3,
+      "packers": 2,
+      "qc_inspectors": 1,
+      "mean_interarrival_min": 1.5,
+      "seed": 331001,
+      "replication": 1,
+      "orders_accepted": 337,
+      "events": 3373
+    },
+    {
+      "scenario_id": "p4_ia1.5",
+      "label": "4 pickers, 1 order every 1.5 min (40/h)",
+      "file": "p4_ia1.5.json",
+      "pickers": 4,
+      "packers": 2,
+      "qc_inspectors": 1,
+      "mean_interarrival_min": 1.5,
+      "seed": 331001,
+      "replication": 1,
+      "orders_accepted": 337,
+      "events": 3373
+    },
+    {
+      "scenario_id": "p5_ia1.5",
+      "label": "5 pickers, 1 order every 1.5 min (40/h)",
+      "file": "p5_ia1.5.json",
+      "pickers": 5,
+      "packers": 2,
+      "qc_inspectors": 1,
+      "mean_interarrival_min": 1.5,
+      "seed": 331001,
+      "replication": 1,
+      "orders_accepted": 337,
+      "events": 3373
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Python dependencies for the simulation, analysis and tests.
+# Install with:  python3 -m pip install -r requirements.txt
+simpy>=4.1,<5
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+pytest>=8.0

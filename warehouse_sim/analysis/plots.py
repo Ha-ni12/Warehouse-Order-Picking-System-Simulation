@@ -228,5 +228,99 @@ def make_all_plots(rows, summary, scenarios, out_dir: Path, base_seed: int) -> l
                         f"Worker utilization over the {w:g}-min shift [0, W] (95% CI)", percent=True)
     from .experiment import replication_seed
 
-    plot_queue_over_time(scenarios, paths[4], replication_seed(base_seed, 1))
+    # Per-station B(t) and per-queue Q(t) time-series, one figure per station,
+    # for the baseline scenario (matches the required "B(t) and Q(t) graphs").
+    baseline = next(c for c in scenarios if c.pickers == 4 and c.mean_interarrival_min == 2.0) \
+        if any(c.pickers == 4 and c.mean_interarrival_min == 2.0 for c in scenarios) else scenarios[0]
+    seed1 = replication_seed(base_seed, 1)
+    paths += plot_station_timeseries(baseline, out_dir / "timeseries", seed1)
+
+    plot_queue_over_time(scenarios, paths[4], seed1)
     return paths
+
+
+def _station_state_series(result):
+    """Busy workers B(t) and queue length Q(t) step series per station from one run.
+
+    Returns {station: {"t": [...], "busy": [...], "queue": [...]}} rebuilt from
+    event types (independent of the logged columns).
+    """
+    from ..simulation.config import STATIONS as _STATIONS
+
+    t = {s: [0.0] for s in _STATIONS}
+    busy = {s: [0] for s in _STATIONS}
+    queue = {s: [0] for s in _STATIONS}
+    b = {s: 0 for s in _STATIONS}
+    q = {s: 0 for s in _STATIONS}
+    for ev in result.events:
+        if ev.station is None:
+            continue
+        dq, db = state_deltas(ev)
+        q[ev.station] += dq
+        b[ev.station] += db
+        t[ev.station].append(ev.t)
+        busy[ev.station].append(b[ev.station])
+        queue[ev.station].append(q[ev.station])
+    for s in _STATIONS:
+        t[s].append(result.end_time)
+        busy[s].append(busy[s][-1])
+        queue[s].append(queue[s][-1])
+    return {s: {"t": t[s], "busy": busy[s], "queue": queue[s]} for s in _STATIONS}
+
+
+def plot_station_timeseries(config, out_dir: Path, seed: int) -> list[Path]:
+    """One B(t) and one Q(t) figure per station for a single run.
+
+    B(t): busy workers at the station over time (utilization self-evident).
+    Q(t): orders waiting in that station's queue over time (a step function,
+    only defined at service-completion instants, per Little's law area).
+    """
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    result = run_simulation(config, seed=seed)
+    series = _station_state_series(result)
+    W = config.arrival_window_min
+    written: list[Path] = []
+
+    for s in STATIONS:
+        color = STAGE_COLORS[s]
+        lab = STATION_LABELS[s]
+        workers = config.workers(s)
+        sr = series[s]
+
+        # B(t): busy workers over time.
+        fig, ax = plt.subplots(figsize=(9, 3.2))
+        ax.step(sr["t"], sr["busy"], where="post", color=color, lw=1.6)
+        ax.axhline(workers, color=INK_2, lw=0.8, ls="--")
+        ax.text(0.99, workers, f" capacity = {workers} ", transform=ax.get_yaxis_transform(),
+                ha="right", va="bottom", fontsize=8, color=INK_2)
+        ax.axvline(W, color=INK_2, lw=0.8)
+        ax.text(W, 1.0, " arrivals close", transform=ax.get_xaxis_transform(),
+                fontsize=8, color=INK_2, va="top")
+        ax.set_ylim(0, max(workers + 1, max(sr["busy"]) + 1))
+        ax.set_ylabel("Busy workers, B(t)")
+        ax.set_xlabel("Simulation time (min)")
+        ax.set_title(f"{lab}: server utilization B(t) — {config.label}", loc="left", color=INK)
+        fig.tight_layout()
+        p = out_dir / f"B_t_{s}.png"
+        fig.savefig(p, dpi=160)
+        plt.close(fig)
+        written.append(p)
+
+        # Q(t): orders waiting over time.
+        fig, ax = plt.subplots(figsize=(9, 3.2))
+        ax.step(sr["t"], sr["queue"], where="post", color=color, lw=1.6)
+        ax.axvline(W, color=INK_2, lw=0.8)
+        ax.text(W, 1.0, " arrivals close", transform=ax.get_xaxis_transform(),
+                fontsize=8, color=INK_2, va="top")
+        ax.set_ylim(bottom=0)
+        ax.set_ylabel("Orders waiting, Q(t)")
+        ax.set_xlabel("Simulation time (min)")
+        ax.set_title(f"{lab}: queue length Q(t) — {config.label}", loc="left", color=INK)
+        fig.tight_layout()
+        p = out_dir / f"Q_t_{s}.png"
+        fig.savefig(p, dpi=160)
+        plt.close(fig)
+        written.append(p)
+
+    return written

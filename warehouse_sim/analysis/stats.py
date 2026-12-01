@@ -57,3 +57,58 @@ def paired_difference_interval(
     if a_arr.shape != b_arr.shape:
         raise ValueError("paired samples must have the same length")
     return t_interval(b_arr - a_arr, confidence)
+
+
+def required_replications(
+    values: Sequence[float],
+    target_half_width: float,
+    confidence: float = 0.95,
+    max_iterations: int = 100,
+) -> int:
+    """How many replications n* are needed for the CI half-width to fall to β.
+
+    Uses the standard sequential procedure from the simulation course
+    (Law & Kelton, "estimated replications for a specified error"):
+
+        n* = ceil( ( t_{1-α/2, n-1} * s / β )^2 )
+
+    where ``s`` is the sample standard deviation of the pilot replication
+    values and β is the desired half-width (the "specified error margin").
+    Because the critical value depends on the degrees of freedom (n-1), the
+    formula is iterated from the pilot size until ``n`` stops changing.
+
+    Parameters
+    ----------
+    values
+        Pilot replication-level observations (one number per replication).
+    target_half_width
+        Desired absolute half-width β (same unit as ``values``). Must be > 0.
+    confidence
+        Confidence level for the interval (0.90 or 0.95 are typical).
+
+    Returns
+    -------
+    int
+        The required number of replications n* (>= the pilot size, >= 2).
+    """
+    x = np.asarray(values, dtype=float)
+    n = x.size
+    if n < 2:
+        raise ValueError("need at least two pilot values to estimate variance")
+    if target_half_width <= 0:
+        raise ValueError("target_half_width must be positive")
+
+    s = float(x.std(ddof=1))
+    if s == 0.0:
+        # Zero variability: any margin is met with the minimum of 2 replications.
+        return 2
+
+    p = 0.5 + confidence / 2.0
+    n_star = n
+    for _ in range(max_iterations):
+        t_crit = float(stats.t.ppf(p, df=max(n_star - 1, 1)))
+        n_new = max(2, int(np.ceil((t_crit * s / target_half_width) ** 2)))
+        if n_new == n_star:
+            break
+        n_star = n_new
+    return int(n_star)

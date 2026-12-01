@@ -5,3 +5,11 @@ numpy>=2.0
 scipy>=1.13
 matplotlib>=3.9
 pytest>=8.0
+
+# Jupyter notebook deliverable (simulation_notebook.ipynb): to open and re-run it.
+jupyter>=1.0
+notebook>=7.0
+ipykernel>=6.0
+nbformat>=5.9
+nbclient>=0.9
+

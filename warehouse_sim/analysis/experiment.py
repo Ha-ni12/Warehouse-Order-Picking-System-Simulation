@@ -41,7 +41,7 @@ from .. import __version__
 from ..simulation.config import STATION_LABELS, STATIONS, ScenarioConfig, assignment_scenarios
 from ..simulation.model import run_simulation
 from .metrics import METRIC_INFO, run_metrics
-from .stats import paired_difference_interval, t_interval
+from .stats import paired_difference_interval, required_replications, t_interval
 
 DEFAULT_REPLICATIONS = 30
 DEFAULT_BASE_SEED = 331
@@ -177,6 +177,62 @@ def capacity_check(scenarios: Sequence[ScenarioConfig]) -> list[dict]:
     return out
 
 
+# Metrics whose confidence interval the assignment asks us to size a replication
+# count for ("average delay in every queue"), plus cycle time for context.
+REPLICATION_TARGET_METRICS: list[str] = [
+    "picking_wait_mean_min",
+    "packing_wait_mean_min",
+    "qc_wait_mean_min",
+    "cycle_time_mean_min",
+]
+
+
+def replication_requirements(
+    rows: list[dict],
+    scenarios: Sequence[ScenarioConfig],
+    confidence: float = 0.95,
+    target_relative_half_width: float = 0.10,
+) -> list[dict]:
+    """Required replications n* for each scenario x queue-delay metric.
+
+    β is set as a RELATIVE margin (``target_relative_half_width`` of the pilot
+    mean, default 10%) so the answer is meaningful across metrics of different
+    scale. ``required_replications`` is the iterative t-based formula; this
+    reports the pilot n, the pilot half-width, β, and n* per row.
+    """
+    out: list[dict] = []
+    for config in scenarios:
+        sub = [r for r in rows if r["scenario_id"] == config.scenario_id]
+        if not sub:
+            continue
+        for metric in REPLICATION_TARGET_METRICS:
+            values = [r[metric] for r in sub]
+            pilot = t_interval(values, confidence)
+            beta = abs(pilot.mean) * target_relative_half_width
+            # A tiny floor avoids n* -> huge when the pilot mean is ~0.
+            beta = max(beta, 1e-6)
+            n_star = required_replications(values, beta, confidence)
+            label, unit = METRIC_INFO[metric]
+            out.append(
+                {
+                    "scenario_id": config.scenario_id,
+                    "metric": metric,
+                    "description": label,
+                    "unit": unit,
+                    "confidence": confidence,
+                    "pilot_n": pilot.n,
+                    "pilot_mean": pilot.mean,
+                    "pilot_sd": pilot.sd,
+                    "pilot_half_width": pilot.half_width,
+                    "target_relative_half_width": target_relative_half_width,
+                    "beta_abs": beta,
+                    "required_replications": n_star,
+                    "extra_replications": max(0, n_star - pilot.n),
+                }
+            )
+    return out
+
+
 def write_csv(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
@@ -204,6 +260,7 @@ def markdown_report(
     scenarios: Sequence[ScenarioConfig],
     replications: int,
     base_seed: int,
+    replication_reqs: list[dict] | None = None,
 ) -> str:
     lookup = {(r["scenario_id"], r["metric"]): r for r in summary}
     lines: list[str] = []
@@ -270,6 +327,28 @@ def markdown_report(
                 cells.append(f"{d['mean_difference']:+.2f} [{d['ci_low']:+.2f}, {d['ci_high']:+.2f}]{star}")
             lines.append(f"| 1 per {m:g} min | {p_from} → {p_to} | " + " | ".join(cells) + " |")
     lines.append("")
+
+    # Required-replications section (n* to reach a target error margin β).
+    if replication_reqs:
+        lines += [
+            "",
+            "## Required replications for a target error margin (β = 10% of the mean)",
+            "",
+            "From the pilot replication values, `n* = ceil((t·s/β)^2)` iterated to a",
+            "fixed point (Law & Kelton). `pilot n` is the number run above; `n*` is the",
+            "count that would shrink the 95% half-width to β. Time in minutes.",
+            "",
+            "| Scenario | Measure | pilot n | pilot mean | pilot ½-w | β | n* | extra |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for row in replication_reqs:
+            lines.append(
+                f"| {row['scenario_id']} | {row['description']} | {row['pilot_n']} | "
+                f"{row['pilot_mean']:.2f} | {row['pilot_half_width']:.2f} | "
+                f"{row['beta_abs']:.2f} | {row['required_replications']} | "
+                f"{row['extra_replications']} |"
+            )
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -290,14 +369,17 @@ def run_experiment(
     summary = summarize(rows, scenarios)
     diffs = paired_differences(rows, scenarios)
     capacity = capacity_check(scenarios)
+    rep_reqs = replication_requirements(rows, scenarios)
 
     write_csv(out / "seeds.csv", [{"replication": r, "seed": replication_seed(base_seed, r)} for r in range(1, replications + 1)])
     write_csv(out / "replications.csv", rows)
     write_csv(out / "summary.csv", summary)
     write_csv(out / "paired_differences.csv", diffs)
     write_csv(out / "capacity_check.csv", capacity)
+    write_csv(out / "required_replications.csv", rep_reqs)
     (out / "summary.md").write_text(
-        markdown_report(summary, diffs, capacity, scenarios, replications, base_seed), encoding="utf-8"
+        markdown_report(summary, diffs, capacity, scenarios, replications, base_seed, rep_reqs),
+        encoding="utf-8",
     )
     config_doc = {
         "time_unit": "minutes",

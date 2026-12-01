@@ -21,6 +21,31 @@ from .simulation.config import ScenarioConfig
 from .simulation.model import run_simulation
 
 
+def _harden_stdio_encoding() -> None:
+    """Force UTF-8 on stdout/stderr so non-ASCII output (e.g. ρ, ±) never crashes.
+
+    Windows consoles default to a locale-specific code page (e.g. cp1256, cp720)
+    that cannot encode the Greek/symbol characters in ``summary.md``. ``print()``
+    would then raise ``UnicodeEncodeError`` *after* an otherwise successful run.
+    Reconfiguring to UTF-8 with ``errors="replace"`` makes the CLI robust on any
+    console without changing the on-disk output (which is always UTF-8). Safe
+    no-op where the streams are not reconfigurable (e.g. redirected to a StringIO).
+    """
+    for stream_name in ("stdout", "stderr"):
+        stream = getattr(sys, stream_name, None)
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (ValueError, OSError):
+            # Detached / non-standard stream: leave it untouched.
+            pass
+
+
+_harden_stdio_encoding()
+
+
 def _add_common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--base-seed", type=int, default=DEFAULT_BASE_SEED,
                    help="replication r uses seed base_seed*1000 + r (default %(default)s)")
@@ -66,7 +91,7 @@ def main(argv: list[str] | None = None) -> int:
         res = run_experiment(args.out, args.replications, args.base_seed, args.window,
                              make_plots=not getattr(args, "no_plots", False))
         print(f"Done in {res['seconds']:.1f} s. Wrote {args.out}/summary.md, summary.csv, "
-              f"replications.csv, paired_differences.csv, seeds.csv, plots/")
+              f"replications.csv, paired_differences.csv, required_replications.csv, seeds.csv, plots/")
         print()
         print((args.out / "summary.md").read_text(encoding="utf-8"))
 

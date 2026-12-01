@@ -72,3 +72,37 @@ Computed from the replication-level differences (same seed in both scenarios). A
 | 1 per 1.5 min | 3 → 4 | -95.85 [-99.25, -92.44]* | -102.60 [-105.47, -99.72]* | +4.99 [+4.08, +5.90]* | +1.76 [+1.44, +2.07]* | -197.41 [-204.27, -190.54]* |
 | 1 per 1.5 min | 4 → 5 | -3.17 [-4.04, -2.30]* | -55.63 [-58.87, -52.38]* | +51.53 [+48.63, +54.43]* | +0.93 [+0.49, +1.37]* | -5.35 [-7.07, -3.63]* |
 | 1 per 1.5 min | 3 → 5 | -99.02 [-102.87, -95.16]* | -158.22 [-164.01, -152.43]* | +56.52 [+53.55, +59.49]* | +2.68 [+2.18, +3.18]* | -202.76 [-210.67, -194.86]* |
+
+
+## Required replications for a target error margin (β = 10% of the mean)
+
+From the pilot replication values, `n* = ceil((t·s/β)^2)` iterated to a
+fixed point (Law & Kelton). `pilot n` is the number run above; `n*` is the
+count that would shrink the 95% half-width to β. Time in minutes.
+
+| Scenario | Measure | pilot n | pilot mean | pilot ½-w | β | n* | extra |
+|---|---|---:|---:|---:|---:|---:|---:|
+| p3_ia2 | Mean wait for picking | 30 | 76.66 | 7.50 | 7.67 | 29 | 0 |
+| p3_ia2 | Mean wait for packing | 30 | 0.41 | 0.02 | 0.04 | 10 | 0 |
+| p3_ia2 | Mean wait for QC | 30 | 0.40 | 0.01 | 0.04 | 7 | 0 |
+| p3_ia2 | Mean order cycle time | 30 | 91.44 | 7.51 | 9.14 | 22 | 0 |
+| p4_ia2 | Mean wait for picking | 30 | 13.25 | 2.97 | 1.33 | 141 | 111 |
+| p4_ia2 | Mean wait for packing | 30 | 3.25 | 0.67 | 0.32 | 120 | 90 |
+| p4_ia2 | Mean wait for QC | 30 | 1.32 | 0.21 | 0.13 | 74 | 44 |
+| p4_ia2 | Mean order cycle time | 30 | 31.79 | 3.37 | 3.18 | 34 | 4 |
+| p5_ia2 | Mean wait for picking | 30 | 2.27 | 0.49 | 0.23 | 134 | 104 |
+| p5_ia2 | Mean wait for packing | 30 | 11.62 | 2.65 | 1.16 | 146 | 116 |
+| p5_ia2 | Mean wait for QC | 30 | 1.90 | 0.40 | 0.19 | 127 | 97 |
+| p5_ia2 | Mean order cycle time | 30 | 29.76 | 3.22 | 2.98 | 35 | 5 |
+| p3_ia1.5 | Mean wait for picking | 30 | 179.51 | 9.19 | 17.95 | 10 | 0 |
+| p3_ia1.5 | Mean wait for packing | 30 | 0.41 | 0.02 | 0.04 | 7 | 0 |
+| p3_ia1.5 | Mean wait for QC | 30 | 0.39 | 0.01 | 0.04 | 11 | 0 |
+| p3_ia1.5 | Mean order cycle time | 30 | 194.30 | 9.21 | 19.43 | 9 | 0 |
+| p4_ia1.5 | Mean wait for picking | 30 | 76.91 | 6.60 | 7.69 | 23 | 0 |
+| p4_ia1.5 | Mean wait for packing | 30 | 5.40 | 0.91 | 0.54 | 82 | 52 |
+| p4_ia1.5 | Mean wait for QC | 30 | 2.15 | 0.31 | 0.22 | 61 | 31 |
+| p4_ia1.5 | Mean order cycle time | 30 | 98.45 | 6.34 | 9.85 | 14 | 0 |
+| p5_ia1.5 | Mean wait for picking | 30 | 21.29 | 4.05 | 2.13 | 102 | 72 |
+| p5_ia1.5 | Mean wait for packing | 30 | 56.93 | 2.97 | 5.69 | 10 | 0 |
+| p5_ia1.5 | Mean wait for QC | 30 | 3.08 | 0.50 | 0.31 | 75 | 45 |
+| p5_ia1.5 | Mean order cycle time | 30 | 95.28 | 6.16 | 9.53 | 14 | 0 |

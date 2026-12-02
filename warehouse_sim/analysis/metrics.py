@@ -185,6 +185,15 @@ def run_metrics(events: Sequence[TraceEvent], config: ScenarioConfig) -> dict[st
         m[f"{s}_queue_at_close"] = at_close[s]
         m[f"{s}_utilization_shift"] = shift[s]["busy_area"] / (c * W)
         m[f"{s}_utilization_run"] = whole[s]["busy_area"] / (c * end_time)
+    # Time-average number of orders IN THE SYSTEM over the shift [0, W].
+    # An order is "in the system" iff it is waiting in some queue OR being served
+    # by some worker at that instant. So the time-average count = sum over the
+    # three stations of (queue-length area + busy-workers area) / W. This is the
+    # direct, trace-based measure the assignment asks for (not a Little's-Law
+    # inference), and by Little's Law it should be close to throughput x cycle time.
+    system_area = sum(shift[s]["queue_area"] + shift[s]["busy_area"] for s in STATIONS)
+    m["system_avg_shift"] = system_area / W
+    m["system_max_shift"] = sum(shift[s]["queue_max"] for s in STATIONS)  # coarse upper bound
     m["throughput_shift_per_hour"] = m["orders_completed_by_close"] / W * 60.0
     return m
 
@@ -200,6 +209,8 @@ METRIC_INFO: dict[str, tuple[str, str]] = {
     "cycle_time_p90_min": ("90th percentile cycle time", "min"),
     "cycle_time_max_min": ("Maximum cycle time", "min"),
     "total_wait_mean_min": ("Mean total waiting time", "min"),
+    "system_avg_shift": ("Time-avg number of orders in system, shift [0, W]", "orders"),
+    "system_max_shift": ("Max orders in system (sum of station maxima)", "orders"),
     "throughput_shift_per_hour": ("Throughput during shift", "orders/h"),
 }
 for _s, _lab, _cap in (("picking", "picking", "Picking"), ("packing", "packing", "Packing"), ("qc", "QC", "QC")):

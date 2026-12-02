@@ -6,6 +6,7 @@ mean_interarrival_min,comparison,from_scenario,to_scenario,metric,description,un
 2.0,3 -> 4 pickers,p3_ia2,p4_ia2,picking_queue_avg_shift,"Time-avg picking queue, shift [0, W]",orders,-22.27010557182907,5.326887213627242,1.9890923753866685,-24.25919794721574,-20.2810131964424,30,True
 2.0,3 -> 4 pickers,p3_ia2,p4_ia2,packing_queue_avg_shift,"Time-avg packing queue, shift [0, W]",orders,1.3228087923819265,0.8755142120124558,0.3269223795843833,0.9958864127975432,1.6497311719663097,30,True
 2.0,3 -> 4 pickers,p3_ia2,p4_ia2,qc_queue_avg_shift,"Time-avg QC queue, shift [0, W]",orders,0.44505643352176677,0.27108371504112794,0.10122432277154125,0.3438321107502255,0.5462807562933081,30,True
+2.0,3 -> 4 pickers,p3_ia2,p4_ia2,system_avg_shift,"Time-avg number of orders in system, shift [0, W]",orders,-19.15904005058963,4.497071116000016,1.6792339521520037,-20.838274002741635,-17.479806098437628,30,True
 2.0,3 -> 4 pickers,p3_ia2,p4_ia2,picking_utilization_shift,"Picking utilization, shift [0, W]",fraction,-0.049057923023747105,0.036733011855248895,0.01371633204835798,-0.06277425507210509,-0.03534159097538912,30,True
 2.0,3 -> 4 pickers,p3_ia2,p4_ia2,packing_utilization_shift,"Packing utilization, shift [0, W]",fraction,0.18644717888956747,0.03525012650645574,0.013162613559009939,0.17328456533055753,0.1996097924485774,30,True
 2.0,3 -> 4 pickers,p3_ia2,p4_ia2,qc_utilization_shift,"QC utilization, shift [0, W]",fraction,0.18275372746007176,0.03322803524491569,0.012407552272865956,0.1703461751872058,0.19516127973293773,30,True
@@ -19,6 +20,7 @@ mean_interarrival_min,comparison,from_scenario,to_scenario,metric,description,un
 2.0,4 -> 5 pickers,p4_ia2,p5_ia2,picking_queue_avg_shift,"Time-avg picking queue, shift [0, W]",orders,-5.249459352332385,3.484718705333247,1.3012153494471759,-6.5506747017795615,-3.9482440028852093,30,True
 2.0,4 -> 5 pickers,p4_ia2,p5_ia2,packing_queue_avg_shift,"Time-avg packing queue, shift [0, W]",orders,3.9428188747772643,3.0966008391478885,1.1562897564281038,2.7865291183491605,5.099108631205368,30,True
 2.0,4 -> 5 pickers,p4_ia2,p5_ia2,qc_queue_avg_shift,"Time-avg QC queue, shift [0, W]",orders,0.25738628876875336,0.36809315977305934,0.13744824475794018,0.11993804401081318,0.3948345335266935,30,True
+2.0,4 -> 5 pickers,p4_ia2,p5_ia2,system_avg_shift,"Time-avg number of orders in system, shift [0, W]",orders,-0.8876733618976722,0.5933371024421477,0.2215557152181674,-1.1092290771158395,-0.6661176466795048,30,True
 2.0,4 -> 5 pickers,p4_ia2,p5_ia2,picking_utilization_shift,"Picking utilization, shift [0, W]",fraction,-0.15894168521191512,0.02145170943427321,0.008010199946709247,-0.16695188515862436,-0.1509314852652059,30,True
 2.0,4 -> 5 pickers,p4_ia2,p5_ia2,packing_utilization_shift,"Packing utilization, shift [0, W]",fraction,0.008044317448854957,0.006734206094753186,0.002514593881974639,0.005529723566880318,0.010558911330829597,30,True
 2.0,4 -> 5 pickers,p4_ia2,p5_ia2,qc_utilization_shift,"QC utilization, shift [0, W]",fraction,0.005474638882775543,0.004961125349811714,0.0018525146508458698,0.0036221242319296734,0.007327153533621413,30,True
@@ -32,6 +34,7 @@ mean_interarrival_min,comparison,from_scenario,to_scenario,metric,description,un
 2.0,3 -> 5 pickers,p3_ia2,p5_ia2,picking_queue_avg_shift,"Time-avg picking queue, shift [0, W]",orders,-27.519564924161457,7.745837911307453,2.892343410415747,-30.411908334577205,-24.62722151374571,30,True
 2.0,3 -> 5 pickers,p3_ia2,p5_ia2,packing_queue_avg_shift,"Time-avg packing queue, shift [0, W]",orders,5.26562766715919,3.5092329282557357,1.3103691107242892,3.9552585564349014,6.575996777883479,30,True
 2.0,3 -> 5 pickers,p3_ia2,p5_ia2,qc_queue_avg_shift,"Time-avg QC queue, shift [0, W]",orders,0.70244272229052,0.5218812386633138,0.19487365717580002,0.50756906511472,0.8973163794663199,30,True
+2.0,3 -> 5 pickers,p3_ia2,p5_ia2,system_avg_shift,"Time-avg number of orders in system, shift [0, W]",orders,-20.0467134124873,4.784072860716017,1.7864021648892399,-21.83311557737654,-18.26031124759806,30,True
 2.0,3 -> 5 pickers,p3_ia2,p5_ia2,picking_utilization_shift,"Picking utilization, shift [0, W]",fraction,-0.20799960823566227,0.04261811861751995,0.015913867028866584,-0.22391347526452884,-0.1920857412067957,30,True
 2.0,3 -> 5 pickers,p3_ia2,p5_ia2,packing_utilization_shift,"Packing utilization, shift [0, W]",fraction,0.19449149633842247,0.03795253034398109,0.014171707735940545,0.18031978860248193,0.208663204074363,30,True
 2.0,3 -> 5 pickers,p3_ia2,p5_ia2,qc_utilization_shift,"QC utilization, shift [0, W]",fraction,0.18822836634284734,0.03556815978333426,0.013281369136289667,0.17494699720655768,0.201509735479137,30,True
@@ -45,6 +48,7 @@ mean_interarrival_min,comparison,from_scenario,to_scenario,metric,description,un
 1.5,3 -> 4 pickers,p3_ia1.5,p4_ia1.5,picking_queue_avg_shift,"Time-avg picking queue, shift [0, W]",orders,-28.828295016541745,1.5401395241056646,0.575097549764755,-29.4033925663065,-28.25319746677699,30,True
 1.5,3 -> 4 pickers,p3_ia1.5,p4_ia1.5,packing_queue_avg_shift,"Time-avg packing queue, shift [0, W]",orders,2.183876680225259,1.0260306758540532,0.3831261508659644,1.8007505293592945,2.5670028310912234,30,True
 1.5,3 -> 4 pickers,p3_ia1.5,p4_ia1.5,qc_queue_avg_shift,"Time-avg QC queue, shift [0, W]",orders,0.7659802216146249,0.3629298854555653,0.1355202464420224,0.6304599751726024,0.9015004680566473,30,True
+1.5,3 -> 4 pickers,p3_ia1.5,p4_ia1.5,system_avg_shift,"Time-avg number of orders in system, shift [0, W]",orders,-24.238236695926542,1.6549969513462768,0.6179860179486465,-24.856222713875187,-23.620250677977896,30,True
 1.5,3 -> 4 pickers,p3_ia1.5,p4_ia1.5,picking_utilization_shift,"Picking utilization, shift [0, W]",fraction,-0.006114813033856285,0.007648076390501035,0.002855838658607826,-0.008970651692464112,-0.003258974375248459,30,True
 1.5,3 -> 4 pickers,p3_ia1.5,p4_ia1.5,packing_utilization_shift,"Packing utilization, shift [0, W]",fraction,0.22618758850647916,0.01310649041611602,0.004894043952738947,0.2212935445537402,0.23108163245921812,30,True
 1.5,3 -> 4 pickers,p3_ia1.5,p4_ia1.5,qc_utilization_shift,"QC utilization, shift [0, W]",fraction,0.21965331594355691,0.011996394358026635,0.004479527272257393,0.21517378867129952,0.2241328432158143,30,True
@@ -58,6 +62,7 @@ mean_interarrival_min,comparison,from_scenario,to_scenario,metric,description,un
 1.5,4 -> 5 pickers,p4_ia1.5,p5_ia1.5,picking_queue_avg_shift,"Time-avg picking queue, shift [0, W]",orders,-25.122027375380195,4.060272255511927,1.516130577116806,-26.638157952497,-23.60589679826339,30,True
 1.5,4 -> 5 pickers,p4_ia1.5,p5_ia1.5,packing_queue_avg_shift,"Time-avg packing queue, shift [0, W]",orders,22.640698579434805,3.6573620347208458,1.3656814281108551,21.27501715132395,24.00638000754566,30,True
 1.5,4 -> 5 pickers,p4_ia1.5,p5_ia1.5,qc_queue_avg_shift,"Time-avg QC queue, shift [0, W]",orders,0.3587734313186199,0.44861056718412473,0.16751393880108412,0.19125949251753577,0.526287370119704,30,True
+1.5,4 -> 5 pickers,p4_ia1.5,p5_ia1.5,system_avg_shift,"Time-avg number of orders in system, shift [0, W]",orders,-1.2177629712241678,0.9478587747473952,0.353936283270691,-1.5716992544948587,-0.8638266879534768,30,True
 1.5,4 -> 5 pickers,p4_ia1.5,p5_ia1.5,picking_utilization_shift,"Picking utilization, shift [0, W]",fraction,-0.022219590069751664,0.02067389417897756,0.007719758957117784,-0.029939349026869448,-0.01449983111263388,30,True
 1.5,4 -> 5 pickers,p4_ia1.5,p5_ia1.5,packing_utilization_shift,"Packing utilization, shift [0, W]",fraction,0.010615176738447741,0.007687208709770165,0.0028704509067684963,0.007744725831679245,0.013485627645216238,30,True
 1.5,4 -> 5 pickers,p4_ia1.5,p5_ia1.5,qc_utilization_shift,"QC utilization, shift [0, W]",fraction,0.008142625354097054,0.005916844959384097,0.002209386218080253,0.005933239136016802,0.010352011572177307,30,True
@@ -71,6 +76,7 @@ mean_interarrival_min,comparison,from_scenario,to_scenario,metric,description,un
 1.5,3 -> 5 pickers,p3_ia1.5,p5_ia1.5,picking_queue_avg_shift,"Time-avg picking queue, shift [0, W]",orders,-53.95032239192195,5.039487650517053,1.8817756148197269,-55.832098006741674,-52.06854677710223,30,True
 1.5,3 -> 5 pickers,p3_ia1.5,p5_ia1.5,packing_queue_avg_shift,"Time-avg packing queue, shift [0, W]",orders,24.824575259660058,3.8869460173359247,1.4514094961206907,23.37316576353937,26.275984755780748,30,True
 1.5,3 -> 5 pickers,p3_ia1.5,p5_ia1.5,qc_queue_avg_shift,"Time-avg QC queue, shift [0, W]",orders,1.1247536529332445,0.5718709745915549,0.21354013134632213,0.9112135215869224,1.3382937842795666,30,True
+1.5,3 -> 5 pickers,p3_ia1.5,p5_ia1.5,system_avg_shift,"Time-avg number of orders in system, shift [0, W]",orders,-25.4559996671507,2.1897701946448747,0.8176736287703755,-26.273673295921075,-24.638326038380324,30,True
 1.5,3 -> 5 pickers,p3_ia1.5,p5_ia1.5,picking_utilization_shift,"Picking utilization, shift [0, W]",fraction,-0.02833440310360795,0.024880376737514132,0.009290485358641253,-0.037624888462249206,-0.019043917744966696,30,True
 1.5,3 -> 5 pickers,p3_ia1.5,p5_ia1.5,packing_utilization_shift,"Packing utilization, shift [0, W]",fraction,0.23680276524492688,0.016883441055865405,0.006304380499853798,0.2304983847450731,0.24310714574478068,30,True
 1.5,3 -> 5 pickers,p3_ia1.5,p5_ia1.5,qc_utilization_shift,"QC utilization, shift [0, W]",fraction,0.22779594129765396,0.014991291095630925,0.005597840093035649,0.2221981012046183,0.23339378139068961,30,True

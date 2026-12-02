@@ -38,6 +38,17 @@ Cells show **mean ± 95% Student-t half-width** across replications (n = 30). Ti
 | p4_ia1.5 (4 pickers, 1.5 min) | 38.14 ± 3.38 | 2.33 ± 0.39 | 0.91 ± 0.14 |
 | p5_ia1.5 (5 pickers, 1.5 min) | 13.02 ± 2.52 | 24.97 ± 1.45 | 1.27 ± 0.21 |
 
+## Time-average number of orders IN THE SYSTEM over the shift [0, W]
+
+| Scenario | Time-avg number of orders in system, shift [0, W] |
+|---|---|
+| p3_ia2 (3 pickers, 2 min) | 34.07 ± 3.02 |
+| p4_ia2 (4 pickers, 2 min) | 14.91 ± 1.78 |
+| p5_ia2 (5 pickers, 2 min) | 14.03 ± 1.70 |
+| p3_ia1.5 (3 pickers, 1.5 min) | 72.44 ± 3.57 |
+| p4_ia1.5 (4 pickers, 1.5 min) | 48.21 ± 3.33 |
+| p5_ia1.5 (5 pickers, 1.5 min) | 46.99 ± 3.26 |
+
 ## Utilization over the shift [0, W]
 
 | Scenario | Picking utilization, shift [0, W] | Packing utilization, shift [0, W] | QC utilization, shift [0, W] |

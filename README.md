@@ -122,8 +122,10 @@ column lists our own choices. Change them if the rubric says otherwise.
 ```text
 .
 ├── README.md                 you are here
+├── simulation_notebook.ipynb THE REQUIRED DELIVERABLE: event graph + inline
+│                             SimPy model + metrics + B(t)/Q(t) + CIs + n*
 ├── event_graph.py / .png     the team's event graph from class (kept unchanged)
-├── requirements.txt          Python dependencies (simpy, numpy, scipy, matplotlib, pytest)
+├── requirements.txt          Python deps (simpy, numpy, scipy, matplotlib, pytest, jupyter)
 ├── pyproject.toml            package metadata and pytest settings
 ├── warehouse_sim/            Python package: the single source of truth
 │   ├── __main__.py           command line: python -m warehouse_sim {all,experiment,traces,run}
@@ -133,13 +135,15 @@ column lists our own choices. Change them if the rubric says otherwise.
 │   │   ├── model.py          stations, order process, arrival process
 │   │   └── trace.py          event recorder and versioned JSON format
 │   └── analysis/             WHAT IT MEANS: metrics, replications, intervals, plots, exports
-│       ├── metrics.py        cycle time, waits, time-average queues, utilization (from the trace)
-│       ├── stats.py          Student-t and paired-difference intervals
-│       ├── experiment.py     6 scenarios × 30 replications → results/
-│       ├── plots.py          figures with units
+│       ├── metrics.py        cycle time, waits, time-average queues + number-in-system, utilization
+│       ├── stats.py          Student-t / paired intervals AND required_replications() for beta
+│       ├── experiment.py     6 scenarios × 30 replications → results/ (+ required_replications.csv)
+│       ├── plots.py          figures incl. per-station B(t) and per-queue Q(t) time series
 │       └── export.py         one JSON trace per scenario for the viewer
+├── scripts/_build_notebook.py regenerates simulation_notebook.ipynb programmatically
 ├── tests/                    pytest verification (hand-calculated case, invariants, reproducibility)
 ├── results/                  generated experiment output (CSV, summary.md, plots/)
+│   └── plots/timeseries/     B_t_*.png (utilization) and Q_t_*.png (queue length) per station
 ├── viewer/                   3D replay: React + TypeScript + Three.js (Vite)
 │   ├── public/traces/        generated traces + index.json (committed so the demo works at once)
 │   ├── src/trace/            trace types, loader, playback engine (+ vitest replay tests)
@@ -153,6 +157,15 @@ column lists our own choices. Change them if the rubric says otherwise.
     ├── verification.md       every check and how to run it
     └── media/                screenshots and GIF captured from the running viewer
 ```
+
+### The required Jupyter notebook
+
+`simulation_notebook.ipynb` is the assignment's required deliverable and contains, in one
+place: the **event graph**, a **self-contained SimPy model written inline** (validated to match
+the package on the same seed), the **six required performance metrics**, the **B(t) and Q(t)**
+plots for every station/queue, the **95% confidence intervals**, and the **required-replication
+count n\*** for a target error margin β. Open it with `jupyter notebook simulation_notebook.ipynb`
+(install the notebook extra: `pip install -r requirements.txt`).
 
 ## Architecture
 
@@ -283,10 +296,25 @@ W = 480 min is the arrival window and T_end is the last departure (or W, if late
 | Order cycle time | QC end − external arrival | every order accepted in [0, W), followed to departure |
 | Wait / service / time at a stage | start − arrive / end − start / end − arrive | same orders |
 | Time-average queue length | Σ (orders waiting × duration) / W | shift [0, W] |
+| **Time-average number in system** | Σ over stations of (queue-length × duration + busy-workers × duration) / W | shift [0, W] |
 | Utilization | busy worker-minutes / (workers × W) | shift [0, W] (a whole-run version over [0, T_end] is also in the CSV) |
 | Completed by closing | orders departed by W | at W |
 | Remaining at closing | accepted − completed by closing | at W |
 | Overtime | max(0, last departure − W) | after W |
+
+The **time-average number in system** is a direct, trace-based measure (queue lengths plus busy
+workers integrated over the shift), not a Little's-Law inference; by construction it agrees with
+throughput × cycle time across the six scenarios.
+
+**Required-replication analysis for an error margin β** ([analysis/stats.py](warehouse_sim/analysis/stats.py)
+`required_replications`, [analysis/experiment.py](warehouse_sim/analysis/experiment.py)
+`replication_requirements`): for each queue-delay measure we report the pilot replication count,
+the pilot 95% half-width, a target β (default 10% of the mean), and `n* = ceil((t·s/β)²)` iterated
+to a fixed point — the replication count that would shrink the half-width to β. Output:
+`results/required_replications.csv` and a section in `results/summary.md`.
+
+**B(t) and Q(t) plots**: `analysis/plots.py` (`plot_station_timeseries`) writes one B(t) busy-server
+step plot and one Q(t) queue-length step plot per station to `results/plots/timeseries/`.
 
 **Experiment design** ([analysis/experiment.py](warehouse_sim/analysis/experiment.py)):
 

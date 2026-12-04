@@ -316,6 +316,12 @@ the pilot 95% half-width, a target β (default 10% of the mean), and `n* = ceil(
 to a fixed point — the replication count that would shrink the half-width to β. Output:
 `results/required_replications.csv` and a section in `results/summary.md`.
 
+**Adjusting the intervals (sensitivity check).** To show the intervals actually tighten with more
+replications — not just predict it — the experiment was re-run at **150 replications** into the
+separate folder `results_n150/` (the main `results/` is untouched). Over 30→150 replications the
+95% half-widths shrink by ≈2× (theory: √5 ≈ 2.24×) with unchanged point estimates; see
+[results_n150/README.md](results_n150/README.md) for the full table.
+
 **B(t) and Q(t) plots**: `analysis/plots.py` (`plot_station_timeseries`) writes one B(t) busy-server
 step plot and one Q(t) queue-length step plot per station to `results/plots/timeseries/`.
 
@@ -357,6 +363,12 @@ starting empty** and should not be read as long-run averages.
 
 All values are means over 30 replications ± the 95% half-width. Full tables:
 [results/summary.md](results/summary.md).
+
+> **Reading these numbers.** Every time-average below is over **one finite shift, [0, W] with
+> W = 480 min**, starting empty — **not** a long-run steady state. Four of the six scenarios run at
+> offered load **ρ ≥ 1.33** (picking or every stage overloaded), where no stationary distribution
+> exists; their queues grow through the shift. Treat the figures as *"one 8-hour day"* averages, not
+> long-run limits.
 
 | Scenario | Mean cycle time (min) | Wait: picking | Wait: packing | Wait: QC | Done by closing | Overtime (min) |
 |---|---:|---:|---:|---:|---:|---:|

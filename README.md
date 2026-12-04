@@ -31,22 +31,23 @@ packing, passes QC and ships (minutes 52 to 78 of the baseline run, at 2 simulat
 2. [Reproduce all results](#reproduce-all-results)
 3. [What we modeled](#what-we-modeled)
 4. [Repository layout](#repository-layout)
-5. [Architecture](#architecture)
-6. [Event graph](#event-graph)
-7. [One order, step by step](#one-order-step-by-step-order-24)
-8. [Metrics and experiment design](#metrics-and-experiment-design)
-9. [Capacity check before simulating](#capacity-check-before-simulating)
-10. [Results](#results)
-11. [Limitations](#limitations)
-12. [Verification](#verification)
-13. [How to present this in class](#how-to-present-this-in-class)
+5. [The required Jupyter notebook](#the-required-jupyter-notebook)
+6. [Architecture](#architecture)
+7. [Event graph](#event-graph)
+8. [One order, step by step](#one-order-step-by-step-order-24)
+9. [Metrics and experiment design](#metrics-and-experiment-design)
+10. [Capacity check before simulating](#capacity-check-before-simulating)
+11. [Results](#results)
+12. [Limitations](#limitations)
+13. [Verification](#verification)
+14. [How to present this in class](#how-to-present-this-in-class)
 
 ---
 
 ## Quick start: open the 3D demo
 
 The repository already contains one real trace per scenario (`viewer/public/traces/`), so the
-demo needs only Node.js (version 20 or newer; tested with Node 24.21). Python is not needed for it.
+demo needs only Node.js (version 20 or newer; tested with Node 24.15). Python is not needed for it.
 
 ```bash
 cd viewer
@@ -71,7 +72,7 @@ and it uses system fonts.
 
 ## Reproduce all results
 
-From the repository root (tested with Python 3.14.7 and 3.12):
+From the repository root (tested with Python 3.14.5; 3.12 also works):
 
 ```bash
 python3 -m venv .venv
@@ -114,8 +115,10 @@ worker at the same moment.
 | Queues | (not specified) | FIFO at every station, unlimited space |
 | Replications | (not specified) | 30 independent replications per scenario, 95% Student-t intervals |
 
-All times are in **minutes**. No assignment PDF or rubric was in the repository, so the right-hand
-column lists our own choices. Change them if the rubric says otherwise.
+All times are in **minutes**. The routing, staffing and input distributions above are taken
+directly from the official SENG 331 project brief (Project 5: Warehouse Order Picking System) and
+are reproduced exactly by `ScenarioConfig`; the right-hand column records only the extra modeling
+choices the brief leaves open (shift length, queue discipline, warm-up, replication count).
 
 ## Repository layout
 
@@ -372,6 +375,18 @@ All values are means over 30 replications ± the 95% half-width. Full tables:
 | `p3_ia1.5` | 66.97 / 0.15 / 0.15 | 99.3% / 73.7% / 73.2% |
 | `p4_ia1.5` | 38.14 / 2.33 / 0.91 | 98.7% / 96.3% / 95.1% |
 | `p5_ia1.5` | 13.02 / 24.97 / 1.27 | 96.4% / 97.3% / 95.9% |
+
+**Time-average number of orders in the system** over the shift [0, W] (queue + in service at all
+three stations; a direct trace-based measure, agreeing with throughput × cycle time):
+
+| Scenario | Time-avg orders in system |
+|---|---:|
+| `p3_ia2`: 3 pickers, 30/h | 34.07 ± 3.02 |
+| `p4_ia2`: 4 pickers, 30/h (baseline) | 14.91 ± 1.78 |
+| `p5_ia2`: 5 pickers, 30/h | 14.03 ± 1.70 |
+| `p3_ia1.5`: 3 pickers, 40/h | 72.44 ± 3.57 |
+| `p4_ia1.5`: 4 pickers, 40/h | 48.21 ± 3.33 |
+| `p5_ia1.5`: 5 pickers, 40/h | 46.99 ± 3.26 |
 
 **Paired differences when adding a picker** (mean change, 95% CI from the 30 paired
 differences; every interval below excludes 0):
